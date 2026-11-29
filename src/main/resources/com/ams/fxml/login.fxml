@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="14.0" prefWidth="400.0" prefHeight="320.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ams.controller.LoginController">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <Label text="HỆ THỐNG QUẢN LÝ TỔ DÂN PHỐ" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <Label text="Đăng nhập để tiếp tục" style="-fx-text-fill: #555;"/>
+
+    <TextField fx:id="txtUsername" promptText="Tên đăng nhập"/>
+    <PasswordField fx:id="txtPassword" promptText="Mật khẩu" onAction="#handleLogin"/>
+
+    <Label fx:id="lblError" textFill="RED" wrapText="true"/>
+
+    <Button text="Đăng nhập" onAction="#handleLogin" maxWidth="Infinity"
+            style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;"/>
+</VBox>
