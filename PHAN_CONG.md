@@ -2,7 +2,9 @@
 **Dự án:** Hệ thống Quản lý Hộ khẩu, Nhân khẩu & Thu phí – Đóng góp (AMS)  
 **Công nghệ:** JavaFX (JDK 25) + PostgreSQL (JDBC / HikariCP)  
 **Kiến trúc:** MVC + DAO (`model` – `dao` – `controller` – `fxml`)
-
+> ### ⏰ DEADLINE HOÀN THÀNH: **09/12/2026**
+> - **Hạn cuối đẩy code & tạo Merge Request:** **23:59 ngày 09/12/2026**
+> - **Mục tiêu:** Các thành viên hoàn thiện đầy đủ phần chức năng được giao trên nhánh `feat/*` của mình, test chạy ổn định với Neon PostgreSQL và tạo Merge Request để Team Lead kiểm tra, gộp code.
 ---
 
 ## 1. Bảng tổng hợp phân chia công việc
