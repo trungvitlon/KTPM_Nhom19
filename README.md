@@ -2,15 +2,14 @@
 
 ## Yêu cầu môi trường
 - JDK 21 hoặc 25
-- PostgreSQL 15/16 + pgAdmin 4
 - IntelliJ IDEA (tích hợp Maven)
+- Kết nối Internet (dùng chung Database PostgreSQL trên Neon)
 
 ## Các bước cài đặt sau khi Pull code
-1. Mở **pgAdmin 4**, tạo database tên `ams_db`.
-2. Mở **Query Tool** trên `ams_db` và chạy `database/schema.sql`, sau đó chạy tiếp `database/seed_data.sql` để có dữ liệu mẫu test.
-3. Copy file `src/main/resources/application.properties.example` thành `src/main/resources/application.properties` và điền mật khẩu `postgres` của máy bạn.
-4. Mở thư mục dự án bằng IntelliJ IDEA → chuột phải `pom.xml` → **Maven → Reload Project**.
-5. Chạy file `src/main/java/com/ams/Launcher.java`.
+1. Copy file `src/main/resources/application.properties.example` thành `src/main/resources/application.properties`.
+2. Dán thông tin `db.url`, `db.username`, `db.password` (Neon PostgreSQL) vào file `application.properties` vừa tạo.
+3. Mở thư mục dự án bằng IntelliJ IDEA → chuột phải `pom.xml` → **Maven → Reload Project**.
+4. Chạy file `src/main/java/com/ams/Launcher.java`.
 
 ## Tài khoản đăng nhập mặc định
 - Tổ trưởng: `totruong` / `123456`

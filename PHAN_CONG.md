@@ -7,13 +7,13 @@
 
 ## 1. Bảng tổng hợp phân chia công việc
 
-| STT | Thành viên | Nhánh Git | Phân hệ phụ trách | Các file chính cần thực hiện |
-| :-: | :--- | :--- | :--- | :--- |
-| **1** | **Thành viên 1 (Team Lead)** | `main`, `dev`, `feat/tai-khoan` | Khung hệ thống, CSDL, Đăng nhập, Phân quyền & Quản lý Tài khoản | `schema.sql`, `DatabaseConfig.java`, `SessionManager.java`, `LoginController`, `MainLayoutController`, `TaiKhoanDAO`, `TaiKhoanController`, `tai_khoan.fxml`, `com.ams.util.*` |
-| **2** | **Thành viên 2** | `feat/ho-khau` | Quản lý Sổ hộ khẩu & Thành viên trong hộ | `HoKhauDAO.java`, `HoKhauController.java`, `ho_khau.fxml` |
-| **3** | **Thành viên 3** | `feat/nhan-khau` | Quản lý Nhân khẩu, Tạm trú/Tạm vắng, Lịch sử biến đổi & Thống kê dân số | `NhanKhauDAO.java`, `NhanKhauController.java`, `nhan_khau.fxml`, `ThongKeDanSoDAO.java`, `ThongKeDanSoController.java`, `thong_ke_dan_so.fxml` |
-| **4** | **Thành viên 4** | `feat/thu-phi` | Quản lý Khoản thu, Đợt thu & Ghi nhận nộp tiền của hộ dân | `KhoanThuDAO.java`, `DotThuDAO.java`, `ChiTietThuDAO.java`, `ThuPhiController.java`, `thu_phi.fxml` |
-| **5** | **Thành viên 5** | `feat/thong-ke-bao-cao` | Thống kê thu phí, Tra cứu chi tiết theo hộ, Xuất báo cáo & Kiểm thử | `ThongKeThuDAO.java`, `ThongKeThuController.java`, `thong_ke_thu.fxml`, `style.css`, Tài liệu Test Case |
+| STT | Thành viên               | Nhánh Git | Phân hệ phụ trách | Các file chính cần thực hiện |
+| :-: |:-------------------------| :--- | :--- | :--- |
+| **1** | **Thành viên 1 (Long)**  | `main`, `dev`, `feat/tai-khoan` | Khung hệ thống, CSDL, Đăng nhập, Phân quyền & Quản lý Tài khoản | `schema.sql`, `DatabaseConfig.java`, `SessionManager.java`, `LoginController`, `MainLayoutController`, `TaiKhoanDAO`, `TaiKhoanController`, `tai_khoan.fxml`, `com.ams.util.*` |
+| **2** | **Thành viên 2 (Trang)** | `feat/ho-khau` | Quản lý Sổ hộ khẩu & Thành viên trong hộ | `HoKhauDAO.java`, `HoKhauController.java`, `ho_khau.fxml` |
+| **3** | **Thành viên 3 (Việt)**  | `feat/nhan-khau` | Quản lý Nhân khẩu, Tạm trú/Tạm vắng, Lịch sử biến đổi & Thống kê dân số | `NhanKhauDAO.java`, `NhanKhauController.java`, `nhan_khau.fxml`, `ThongKeDanSoDAO.java`, `ThongKeDanSoController.java`, `thong_ke_dan_so.fxml` |
+| **4** | **Thành viên 4 (Nhi)**   | `feat/thu-phi` | Quản lý Khoản thu, Đợt thu & Ghi nhận nộp tiền của hộ dân | `KhoanThuDAO.java`, `DotThuDAO.java`, `ChiTietThuDAO.java`, `ThuPhiController.java`, `thu_phi.fxml` |
+| **5** | **Thành viên 5 (Hương)** | `feat/thong-ke-bao-cao` | Thống kê thu phí, Tra cứu chi tiết theo hộ, Xuất báo cáo & Kiểm thử | `ThongKeThuDAO.java`, `ThongKeThuController.java`, `thong_ke_thu.fxml`, `style.css`, Tài liệu Test Case |
 
 ---
 
@@ -21,7 +21,7 @@
 
 ### Thành viên 1: Team Lead – Kiến trúc Core, Đăng nhập & Phân quyền
 - **Cơ sở dữ liệu & Khung dự án:**
-    - Thiết kế và chuẩn hóa script `database/schema.sql` (8 bảng) cùng dữ liệu mẫu.
+    - Thiết kế và chuẩn hóa script database/schema.sql (8 bảng) cùng dữ liệu mẫu, triển khai lên Neon PostgreSQL dùng chung cho cả nhóm.
     - Cấu hình Maven (`pom.xml`), kết nối PostgreSQL qua HikariCP (`DatabaseConfig.java`), quản lý phiên đăng nhập (`SessionManager.java`).
     - Tạo sẵn 8 lớp `Model` dùng chung trong `com.ams.model` để cả nhóm sử dụng thống nhất.
 - **Đăng nhập & Khung giao diện chính:**
