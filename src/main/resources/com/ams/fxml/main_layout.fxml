@@ -1,42 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
-<BorderPane prefWidth="1100.0" prefHeight="700.0"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.ams.controller.MainLayoutController">
-    <left>
-        <VBox spacing="10.0" prefWidth="230.0" style="-fx-background-color: #1e293b;">
-            <padding>
-                <Insets top="20" right="14" bottom="20" left="14"/>
-            </padding>
-
-            <Label fx:id="lblUserInfo" text="Xin chào" textFill="WHITE" wrapText="true"
-                   style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
-            <Label fx:id="lblRole" text="Vai trò" textFill="#94a3b8" style="-fx-font-size: 12px;"/>
-            <Separator/>
-
-            <Button fx:id="btnHoKhau" text="Hộ khẩu &amp; Nhân khẩu" maxWidth="Infinity" onAction="#openHoKhau"/>
-            <Button fx:id="btnBienDoi" text="Biến đổi &amp; Tạm trú" maxWidth="Infinity" onAction="#openBienDoi"/>
-            <Button fx:id="btnThongKeDanSo" text="Thống kê dân số" maxWidth="Infinity" onAction="#openThongKeDanSo"/>
-
-            <Button fx:id="btnThuPhi" text="Quản lý Thu phí &amp; Đóng góp" maxWidth="Infinity" onAction="#openThuPhi"/>
-            <Button fx:id="btnThongKeThu" text="Thống kê thu phí" maxWidth="Infinity" onAction="#openThongKeThu"/>
-
-            <Button fx:id="btnTaiKhoan" text="Quản lý Tài khoản" maxWidth="Infinity" onAction="#openTaiKhoan"/>
-
-            <Region VBox.vgrow="ALWAYS"/>
-            <Button text="Đăng xuất" maxWidth="Infinity" onAction="#handleLogout"
-                    style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
-        </VBox>
-    </left>
-
-    <center>
-        <StackPane fx:id="contentArea">
-            <Label fx:id="lblPlaceholder" text="Chọn chức năng ở menu bên trái"
-                   style="-fx-font-size: 16px; -fx-text-fill: #64748b;"/>
-        </StackPane>
-    </center>
+<BorderPane minWidth="0" minHeight="0" stylesheets="@../css/thu_phi.css"
+ xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+ fx:controller="com.ams.controller.MainLayoutController">
+ <left>
+  <VBox spacing="8" prefWidth="220" minWidth="220" maxWidth="220" styleClass="sidebar">
+   <Label text="AMS" styleClass="brand"/>
+   <Region prefHeight="12"/>
+   <VBox spacing="8" styleClass="profile">
+    <Label fx:id="lblUserInfo" text="Xin chào" wrapText="true" style="-fx-font-weight: bold;"/>
+    <Label fx:id="lblRole" text="Vai trò" styleClass="role"/>
+   </VBox>
+   <Button fx:id="btnHoKhau" text="Hộ khẩu &amp; Nhân khẩu" maxWidth="Infinity" onAction="#openHoKhau"/>
+   <Button fx:id="btnBienDoi" text="Biến đổi &amp; Tạm trú" maxWidth="Infinity" onAction="#openBienDoi"/>
+   <Button fx:id="btnThongKeDanSo" text="Thống kê dân số" maxWidth="Infinity" onAction="#openThongKeDanSo"/>
+   <Button fx:id="btnThuPhi" text="Thu phí &amp; Đóng góp" maxWidth="Infinity" onAction="#openThuPhi"/>
+   <Button fx:id="btnThongKeThu" text="Thống kê thu phí" maxWidth="Infinity" onAction="#openThongKeThu"/>
+   <Button fx:id="btnTaiKhoan" text="Quản lý tài khoản" maxWidth="Infinity" onAction="#openTaiKhoan"/>
+   <Region VBox.vgrow="ALWAYS"/>
+   <Button text="Đăng xuất" maxWidth="Infinity" onAction="#handleLogout" styleClass="logout"/>
+  </VBox>
+ </left>
+ <center>
+  <StackPane fx:id="contentArea" minWidth="0" minHeight="0">
+   <Label fx:id="lblPlaceholder" text="Chọn chức năng ở menu bên trái" styleClass="muted"/>
+  </StackPane>
+ </center>
 </BorderPane>
