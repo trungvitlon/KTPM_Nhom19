@@ -26,8 +26,8 @@ public class MainLayoutController {
     @FXML
     public void initialize() {
         TaiKhoan user = SessionManager.getCurrentUser();
-        lblUserInfo.setText("Xin chào: " + user.getHoTen());
-        lblRole.setText("Vai trò: " + user.getVaiTro());
+        lblUserInfo.setText(user.getHoTen());
+        lblRole.setText(SessionManager.isKeToan() ? "Kế toán" : "Ban quản lý");
 
         boolean isLeader = SessionManager.isToTruongOrPho();
         boolean isAccountant = SessionManager.isKeToan();
@@ -61,7 +61,14 @@ public class MainLayoutController {
     @FXML private void openHoKhau() { lblPlaceholder.setText("Màn hình Quản lý Hộ khẩu & Nhân khẩu (Bước 5)"); }
     @FXML private void openBienDoi() { lblPlaceholder.setText("Màn hình Biến đổi & Tạm trú/Tạm vắng (Bước 5)"); }
     @FXML private void openThongKeDanSo() { lblPlaceholder.setText("Màn hình Thống kê dân số (Bước 5)"); }
-    @FXML private void openThuPhi() { lblPlaceholder.setText("Màn hình Quản lý Thu phí & Đóng góp (Bước 6)"); }
+    @FXML private void openThuPhi() {
+        if (SessionManager.isKeToan()) {
+            for (Button button : new Button[]{btnHoKhau, btnBienDoi, btnThongKeDanSo, btnThuPhi, btnThongKeThu, btnTaiKhoan})
+                button.getStyleClass().remove("nav-active");
+            btnThuPhi.getStyleClass().add("nav-active");
+            loadView("/com/ams/fxml/thu_phi.fxml");
+        }
+    }
     @FXML private void openThongKeThu() { lblPlaceholder.setText("Màn hình Thống kê thu phí (Bước 6)"); }
     @FXML private void openTaiKhoan() { lblPlaceholder.setText("Màn hình Quản lý Tài khoản & Phân quyền"); }
 
