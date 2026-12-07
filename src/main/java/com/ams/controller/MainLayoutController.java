@@ -58,12 +58,17 @@ public class MainLayoutController {
         }
     }
 
-    @FXML private void openHoKhau() { lblPlaceholder.setText("Màn hình Quản lý Hộ khẩu & Nhân khẩu (Bước 5)"); }
-    @FXML private void openBienDoi() { lblPlaceholder.setText("Màn hình Biến đổi & Tạm trú/Tạm vắng (Bước 5)"); }
-    @FXML private void openThongKeDanSo() { lblPlaceholder.setText("Màn hình Thống kê dân số (Bước 5)"); }
-    @FXML private void openThuPhi() { lblPlaceholder.setText("Màn hình Quản lý Thu phí & Đóng góp (Bước 6)"); }
-    @FXML private void openThongKeThu() { lblPlaceholder.setText("Màn hình Thống kê thu phí (Bước 6)"); }
-    @FXML private void openTaiKhoan() { lblPlaceholder.setText("Màn hình Quản lý Tài khoản & Phân quyền"); }
+    @FXML private void openHoKhau() { loadView("/com/ams/fxml/ho_khau.fxml"); }
+    @FXML private void openBienDoi() { showPlaceholder("Màn hình Biến đổi & Tạm trú/Tạm vắng (Bước 5)"); }
+    @FXML private void openThongKeDanSo() { showPlaceholder("Màn hình Thống kê dân số (Bước 5)"); }
+    @FXML private void openThuPhi() { showPlaceholder("Màn hình Quản lý Thu phí & Đóng góp (Bước 6)"); }
+    @FXML private void openThongKeThu() { showPlaceholder("Màn hình Thống kê thu phí (Bước 6)"); }
+    @FXML private void openTaiKhoan() { showPlaceholder("Màn hình Quản lý Tài khoản & Phân quyền"); }
+
+    private void showPlaceholder(String message) {
+        lblPlaceholder.setText(message);
+        contentArea.getChildren().setAll(lblPlaceholder);
+    }
 
     @FXML
     private void handleLogout() throws Exception {

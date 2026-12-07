@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ams.controller.HoKhauController" fx:id="root">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Quản lý Hộ khẩu"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+    <Label fx:id="accessNotice" visible="false" managed="false" wrapText="true"
+           style="-fx-text-fill: #475569;"/>
+
+    <HBox fx:id="searchBar" spacing="8">
+        <TextField fx:id="keywordField" promptText="Mã hộ khẩu, tên chủ hộ hoặc địa chỉ"
+                   accessibleText="Từ khóa tìm hộ khẩu" HBox.hgrow="ALWAYS" onAction="#handleSearch"/>
+        <Button text="Tìm kiếm" onAction="#handleSearch"
+                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button fx:id="addHouseholdButton" text="Thêm hộ khẩu" onAction="#handleAddHousehold"
+                visible="false" managed="false"/>
+        <Button fx:id="editAddressButton" text="Sửa địa chỉ" onAction="#handleEditAddress"
+                visible="false" managed="false"/>
+        <Button fx:id="changeHeadButton" text="Đổi chủ hộ" onAction="#handleChangeHead"
+                visible="false" managed="false"/>
+        <Button fx:id="splitHouseholdButton" text="Tách hộ" onAction="#handleSplitHousehold"
+                visible="false" managed="false"/>
+    </HBox>
+
+    <VBox fx:id="addForm" spacing="8" visible="false" managed="false"
+          style="-fx-background-color: #f1f5f9; -fx-padding: 12;">
+        <GridPane hgap="10" vgap="8">
+            <TextField fx:id="householdCodeField" GridPane.columnIndex="1"/>
+            <TextField fx:id="houseNumberField" GridPane.columnIndex="3"/>
+            <TextField fx:id="streetField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <TextField fx:id="wardField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            <TextField fx:id="districtField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label text="Mã hộ khẩu" labelFor="$householdCodeField"/>
+            <Label text="Số nhà" labelFor="$houseNumberField" GridPane.columnIndex="2"/>
+            <Label text="Đường phố" labelFor="$streetField" GridPane.rowIndex="1"/>
+            <Label text="Phường/xã" labelFor="$wardField" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <Label text="Quận/huyện" labelFor="$districtField" GridPane.rowIndex="2"/>
+        </GridPane>
+        <Label fx:id="formNotice" wrapText="true" visible="false" managed="false"/>
+        <HBox spacing="8">
+            <Button fx:id="saveHouseholdButton" text="Lưu" onAction="#handleSaveHousehold"
+                    style="-fx-background-color: #2563eb; -fx-text-fill: white;"/>
+            <Button fx:id="cancelAddButton" text="Hủy" onAction="#handleCancelAdd"/>
+        </HBox>
+    </VBox>
+    <Label fx:id="addSuccessNotice" wrapText="true" visible="false" managed="false"
+           style="-fx-text-fill: #166534;"/>
+
+    <TableView fx:id="householdTable" VBox.vgrow="ALWAYS" prefHeight="300" minHeight="120">
+        <columns>
+            <TableColumn fx:id="householdIdColumn" text="Mã hộ khẩu" prefWidth="105"/>
+            <TableColumn fx:id="headNameColumn" text="Tên chủ hộ" prefWidth="150"/>
+            <TableColumn fx:id="addressColumn" text="Địa chỉ" prefWidth="340"/>
+            <TableColumn fx:id="createdDateColumn" text="Ngày lập" prefWidth="105"/>
+            <TableColumn fx:id="residentCountColumn" text="Số nhân khẩu" prefWidth="115"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="memberHeading" text="Thành viên đang cư trú"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+    <TableView fx:id="memberTable" VBox.vgrow="ALWAYS" prefHeight="220" minHeight="110">
+        <columns>
+            <TableColumn fx:id="memberIdColumn" text="Mã nhân khẩu" prefWidth="130"/>
+            <TableColumn fx:id="memberNameColumn" text="Họ và tên" prefWidth="235"/>
+            <TableColumn fx:id="relationshipColumn" text="Quan hệ với chủ hộ" prefWidth="235"/>
+            <TableColumn fx:id="residenceColumn" text="Trạng thái cư trú" prefWidth="215"/>
+        </columns>
+    </TableView>
+</VBox>
