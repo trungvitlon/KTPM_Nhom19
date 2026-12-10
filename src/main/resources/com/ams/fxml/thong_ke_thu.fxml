@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10.0" styleClass="page"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ams.controller.ThongKeThuController"
+      stylesheets="@../css/style.css">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="Thống kê thu phí" styleClass="page-title"/>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <ComboBox fx:id="cbDotThu" prefWidth="320.0" promptText="Chọn đợt thu"/>
+        <CheckBox fx:id="chkChuaNop" text="Chỉ hiện hộ chưa nộp đủ (phí bắt buộc)"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Xuất Excel" onAction="#onXuatExcel"/>
+    </HBox>
+
+    <HBox spacing="30.0" styleClass="summary-box">
+        <padding>
+            <Insets top="10" right="12" bottom="10" left="12"/>
+        </padding>
+        <Label fx:id="lblDaThu" text="Đã thu: -" styleClass="summary-label"/>
+        <Label fx:id="lblConThieu" text="Còn thiếu: -" styleClass="summary-label"/>
+        <Label fx:id="lblHoDaNop" text="Hộ đã nộp: -" styleClass="summary-label"/>
+        <Label fx:id="lblHoChuaNop" text="Hộ chưa nộp đủ: -" styleClass="summary-label"/>
+    </HBox>
+
+    <TableView fx:id="tblThu" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colMaHo" text="Mã hộ" prefWidth="90.0"/>
+            <TableColumn fx:id="colChuHo" text="Chủ hộ" prefWidth="180.0"/>
+            <TableColumn fx:id="colKhoan" text="Khoản thu" prefWidth="220.0"/>
+            <TableColumn fx:id="colPhaiNop" text="Phải nộp" prefWidth="100.0"/>
+            <TableColumn fx:id="colDaNop" text="Đã nộp" prefWidth="100.0"/>
+            <TableColumn fx:id="colConThieu" text="Còn thiếu" prefWidth="100.0"/>
+            <TableColumn fx:id="colNgayNop" text="Ngày nộp" prefWidth="100.0"/>
+        </columns>
+    </TableView>
+
+    <Separator/>
+    <Label text="Tra cứu chi tiết theo hộ gia đình" styleClass="section-title"/>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <ComboBox fx:id="cbHo" prefWidth="320.0" promptText="Chọn hộ khẩu"/>
+        <Button text="Tra cứu" onAction="#onTraCuuHo"/>
+    </HBox>
+
+    <TableView fx:id="tblLichSu" prefHeight="200.0">
+        <columns>
+            <TableColumn fx:id="colLsDot" text="Đợt thu" prefWidth="220.0"/>
+            <TableColumn fx:id="colLsKhoan" text="Khoản thu" prefWidth="220.0"/>
+            <TableColumn fx:id="colLsPhaiNop" text="Phải nộp" prefWidth="100.0"/>
+            <TableColumn fx:id="colLsDaNop" text="Đã nộp" prefWidth="100.0"/>
+            <TableColumn fx:id="colLsNgay" text="Ngày nộp" prefWidth="100.0"/>
+        </columns>
+    </TableView>
+</VBox>
